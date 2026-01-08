@@ -1,0 +1,204 @@
+/* main.css */
+
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout Styles */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f4f6f8;
+  font-family: 'Roboto', sans-serif;
+}
+
+.main-content {
+  margin-left: 250px; /* leave space for sidebar */
+  flex-grow: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: #fff;
+  min-height: 100vh;
+}
+
+/* Navbar styling */
+.navbar {
+  background-color: #1976d2; /* MUI primary blue */
+  color: white;
+  padding: 0 24px;
+  height: 64px;
+  display: flex !important; /* override MUI styles */
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 250px; /* sidebar width */
+  right: 0;
+  z-index: 1100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Ensure page content is below navbar */
+.main-content > * {
+  margin-top: 64px;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 250px;
+  background-color: #ffffff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+/* Sidebar Menu List Items */
+.MuiList-root {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+.MuiListItem-root {
+  cursor: pointer;
+}
+
+.MuiListItem-root:hover {
+  background-color: #e3f2fd; /* Light blue hover */
+}
+
+.Mui-selected {
+  background-color: #bbdefb !important; /* Highlight selected */
+  font-weight: 600;
+  color: #0d47a1;
+}
+
+/* Sidebar icons */
+.MuiListItemIcon-root {
+  min-width: 40px;
+  color: #1976d2;
+}
+
+/* Typography */
+.MuiTypography-h6 {
+  font-weight: 600;
+}
+
+.MuiTypography-subtitle1 {
+  font-weight: 500;
+}
+
+/* Buttons */
+.MuiButton-root {
+  text-transform: none;
+}
+
+/* Forms */
+.MuiTextField-root {
+  margin-bottom: 16px;
+}
+
+/* Alerts */
+.MuiAlert-root {
+  margin-top: 16px;
+}
+
+/* Containers for forms like login, password change */
+.MuiContainer-root {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.mt-2 {
+  margin-top: 16px;
+}
+
+.mb-2 {
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+    position: fixed;
+    height: 100vh;
+  }
+  .main-content {
+    margin-left: 200px;
+  }
+  .navbar {
+    left: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    box-shadow: none;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+  .navbar {
+    left: 0;
+    position: relative;
+  }
+  .main-content > * {
+    margin-top: 0;
+  }
+}

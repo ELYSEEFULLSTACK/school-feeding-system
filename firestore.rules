@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    match /users/{userId} {
+
+      // Admin user can read/write all user docs
+      allow read, write: if request.auth != null && request.auth.token.role == "admin";
+
+      // District user can read/write their own user doc only
+      allow read, write: if request.auth.uid == userId && request.auth.token.role == "district";
+
+      // School users under district user
+      match /subusers/{schoolId} {
+
+        // Admin can read/write any school user doc
+        allow read, write: if request.auth != null && request.auth.token.role == "admin";
+
+        // District user can read/write school users under them
+        allow read, write: if request.auth.uid == userId && request.auth.token.role == "district";
+
+        // School user can read/write own doc
+        allow read, write: if request.auth.uid == schoolId && request.auth.token.role == "school";
+
+        // Inventory subcollection
+        match /inventory/{inventoryId} {
+          // Admin can read/write
+          allow read, write: if request.auth != null && request.auth.token.role == "admin";
+
+          // District can read inventory of schools under them
+          allow read: if request.auth.uid == userId && request.auth.token.role == "district";
+
+          // School can read/write own inventory
+          allow read, write: if request.auth.uid == schoolId && request.auth.token.role == "school";
+        }
+
+        // Use_log subcollection
+        match /use_log/{useLogId} {
+          // Admin can read/write
+          allow read, write: if request.auth != null && request.auth.token.role == "admin";
+
+          // District can read usage logs of schools under them
+          allow read: if request.auth.uid == userId && request.auth.token.role == "district";
+
+          // School can read/write own usage logs
+          allow read, write: if request.auth.uid == schoolId && request.auth.token.role == "school";
+        }
+      }
+    }
+  }
+}

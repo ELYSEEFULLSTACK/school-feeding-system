@@ -1,0 +1,63 @@
+.alert-card {
+  margin-bottom: 16px;
+  border-left: 4px solid #ff9800;
+}
+
+.critical-alert {
+  border-left-color: #f44336;
+  background-color: #ffebee;
+}
+
+.warning-alert {
+  border-left-color: #ff9800;
+  background-color: #fff8e1;
+}
+
+.info-alert {
+  border-left-color: #2196f3;
+  background-color: #e3f2fd;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-title {
+  font-weight: 500;
+}
+
+.alert-meta {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.alert-priority {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.priority-high {
+  background-color: #ffcdd2;
+  color: #c62828;
+}
+
+.priority-medium {
+  background-color: #ffecb3;
+  color: #ff8f00;
+}
+
+.priority-low {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
